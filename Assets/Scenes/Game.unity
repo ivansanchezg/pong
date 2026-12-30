@@ -725,7 +725,8 @@ MonoBehaviour:
     m_Flags: 0
     m_Priority: 0
   speed: 10
-  maxY: 4
+  cpuSpeed: 6
+  ball: {fileID: 100788870}
 --- !u!50 &117966559
 Rigidbody2D:
   serializedVersion: 5
@@ -1788,7 +1789,8 @@ MonoBehaviour:
     m_Flags: 0
     m_Priority: 0
   speed: 10
-  maxY: 4
+  cpuSpeed: 6
+  ball: {fileID: 100788870}
 --- !u!50 &811076180
 Rigidbody2D:
   serializedVersion: 5

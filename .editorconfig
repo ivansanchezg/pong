@@ -1,0 +1,9 @@
+[*.cs]
+dotnet_naming_rule.properties_any.severity = none
+dotnet_naming_rule.properties_any.symbols = all_properties
+dotnet_naming_rule.properties_any.style = camel
+
+dotnet_naming_symbols.all_properties.applicable_kinds = property
+dotnet_naming_symbols.all_properties.applicable_accessibilities = *
+
+dotnet_naming_style.camel.capitalization = camel_case
