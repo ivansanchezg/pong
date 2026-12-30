@@ -2,8 +2,7 @@ using UnityEngine;
 using System.Collections;
 
 [RequireComponent(typeof(Rigidbody2D))]
-public class Ball : MonoBehaviour
-{
+public class Ball : MonoBehaviour {
     [SerializeField] private float startSpeed = 8f;
     [SerializeField] private float speedIncrease = 0.5f;
     [SerializeField] private float maxSpeed = 16f;
@@ -12,42 +11,35 @@ public class Ball : MonoBehaviour
     private Rigidbody2D body;
     private float speed;
 
-    private void Awake()
-    {
+    private void Awake() {
         body = GetComponent<Rigidbody2D>();
     }
 
-    public void ServeTowards(float directionX)
-    {
+    public void ServeTowards(float directionX) {
         StartCoroutine(ServeAfterDelay(1f, directionX));
     }
 
-    public void ResetBall()
-    {
+    public void ResetBall() {
         StopAllCoroutines();
         body.linearVelocity = Vector2.zero;
         body.position = Vector2.zero;
         transform.position = Vector3.zero;
     }
 
-    private IEnumerator ServeAfterDelay(float delay, float directionX)
-    {
+    private IEnumerator ServeAfterDelay(float delay, float directionX) {
         yield return new WaitForSeconds(delay);
         speed = startSpeed;
         Launch(directionX, Random.Range(-30f, 30f));
     }
 
-    private void Launch(float directionX, float angle)
-    {
+    private void Launch(float directionX, float angle) {
         float radians = angle * Mathf.Deg2Rad;
         Vector2 direction = new Vector2(directionX * Mathf.Cos(radians), Mathf.Sin(radians));
         body.linearVelocity = direction * speed;
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        if (!collision.collider.TryGetComponent(out Paddle paddle))
-        {
+    private void OnCollisionEnter2D(Collision2D collision) {
+        if (!collision.collider.TryGetComponent(out Paddle paddle)) {
             return;
         }
 

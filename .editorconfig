@@ -1,9 +1,14 @@
 [*.cs]
+# Allow properties to be lower case
 dotnet_naming_rule.properties_any.severity = none
 dotnet_naming_rule.properties_any.symbols = all_properties
 dotnet_naming_rule.properties_any.style = camel
-
 dotnet_naming_symbols.all_properties.applicable_kinds = property
 dotnet_naming_symbols.all_properties.applicable_accessibilities = *
-
 dotnet_naming_style.camel.capitalization = camel_case
+
+# Keep opening braces on the same line
+csharp_new_line_before_open_brace = none
+csharp_new_line_before_else = false
+csharp_new_line_before_catch = false
+csharp_new_line_before_finally = false

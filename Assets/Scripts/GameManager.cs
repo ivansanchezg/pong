@@ -1,8 +1,7 @@
 using TMPro;
 using UnityEngine;
 
-public class GameManager : MonoBehaviour
-{
+public class GameManager : MonoBehaviour {
     [SerializeField] private Ball ball;
     [SerializeField] private TMP_Text leftScoreText;
     [SerializeField] private TMP_Text rightScoreText;
@@ -11,28 +10,22 @@ public class GameManager : MonoBehaviour
     private int leftScore;
     private int rightScore;
 
-    private void Start()
-    {
+    private void Start() {
         UpdateScoreTexts();
         ball.ServeTowards(Random.value < 0.5f ? -1f : 1f);
     }
 
-    public void ScorePoint(bool enteredLeftGoal)
-    {
-        if (enteredLeftGoal)
-        {
+    public void ScorePoint(bool enteredLeftGoal) {
+        if (enteredLeftGoal) {
             rightScore++;
-        }
-        else
-        {
+        } else {
             leftScore++;
         }
 
         UpdateScoreTexts();
         ball.ResetBall();
 
-        if (leftScore >= winningScore || rightScore >= winningScore)
-        {
+        if (leftScore >= winningScore || rightScore >= winningScore) {
             Debug.Log("Game over");
             return;
         }
@@ -40,8 +33,7 @@ public class GameManager : MonoBehaviour
         ball.ServeTowards(enteredLeftGoal ? -1f : 1f);
     }
 
-    private void UpdateScoreTexts()
-    {
+    private void UpdateScoreTexts() {
         leftScoreText.text = leftScore.ToString();
         rightScoreText.text = rightScore.ToString();
     }

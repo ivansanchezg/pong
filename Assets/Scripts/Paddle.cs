@@ -2,8 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody2D))]
-public class Paddle : MonoBehaviour
-{
+public class Paddle : MonoBehaviour {
     [SerializeField] private InputAction moveAction;
     [SerializeField] private float speed = 10f;
     [Header("CPU properties")]
@@ -17,38 +16,30 @@ public class Paddle : MonoBehaviour
     private Rigidbody2D body;
     private float input;
 
-    private void Awake()
-    {
+    private void Awake() {
         body = GetComponent<Rigidbody2D>();
     }
 
-    private void OnEnable()
-    {
+    private void OnEnable() {
         moveAction.Enable();
     }
 
-    private void OnDisable()
-    {
+    private void OnDisable() {
         moveAction.Disable();
     }
 
-    private void Update()
-    {
+    private void Update() {
         input = moveAction.ReadValue<float>();
     }
 
 
-    private void FixedUpdate()
-    {
+    private void FixedUpdate() {
         float y;
 
-        if (isCpu)
-        {
+        if (isCpu) {
             float maxStep = cpuSpeed * Time.fixedDeltaTime;
             y = Mathf.MoveTowards(body.position.y, ball.position.y, maxStep);
-        }
-        else
-        {
+        } else {
             float deltaY = input * speed * Time.fixedDeltaTime;
             y = body.position.y + deltaY;
         }
