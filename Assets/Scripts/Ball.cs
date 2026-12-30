@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class Ball : MonoBehaviour
@@ -18,7 +19,13 @@ public class Ball : MonoBehaviour
 
     private void Start()
     {
-        Invoke(nameof(Serve), 1f);
+        StartCoroutine(ServeAfterDelay(1f));
+    }
+
+    private IEnumerator ServeAfterDelay(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        Serve();
     }
 
     private void Serve()
