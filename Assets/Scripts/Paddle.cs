@@ -15,9 +15,11 @@ public class Paddle : MonoBehaviour {
     private readonly float maxY = 4f;
     private Rigidbody2D body;
     private float input;
+    private Vector2 startPosition;
 
     private void Awake() {
         body = GetComponent<Rigidbody2D>();
+        startPosition = body.position;
     }
 
     private void OnEnable() {
@@ -46,5 +48,10 @@ public class Paddle : MonoBehaviour {
 
         y = Mathf.Clamp(y, -maxY, maxY);
         body.MovePosition(new Vector2(body.position.x, y));
+    }
+
+    public void ResetPosition() {
+        body.position = startPosition;
+        transform.position = startPosition;
     }
 }
