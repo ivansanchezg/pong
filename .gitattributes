@@ -1,0 +1,14 @@
+* text=auto
+*.cs text
+*.shader text
+*.meta text
+*.unity text
+*.prefab text
+*.asset text
+
+*.png binary
+*.jpg binary
+*.wav binary
+*.mp3 binary
+*.ogg binary
+*.ttf binary
