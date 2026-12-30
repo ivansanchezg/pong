@@ -17,21 +17,23 @@ public class Ball : MonoBehaviour
         body = GetComponent<Rigidbody2D>();
     }
 
-    private void Start()
+    public void ServeTowards(float directionX)
     {
-        StartCoroutine(ServeAfterDelay(1f));
+        StartCoroutine(ServeAfterDelay(1f, directionX));
     }
 
-    private IEnumerator ServeAfterDelay(float delay)
+    public void ResetBall()
+    {
+        StopAllCoroutines();
+        body.linearVelocity = Vector2.zero;
+        body.position = Vector2.zero;
+        transform.position = Vector3.zero;
+    }
+
+    private IEnumerator ServeAfterDelay(float delay, float directionX)
     {
         yield return new WaitForSeconds(delay);
-        Serve();
-    }
-
-    private void Serve()
-    {
         speed = startSpeed;
-        float directionX = Random.value < 0.5f ? -1f : 1f;
         Launch(directionX, Random.Range(-30f, 30f));
     }
 
