@@ -22,6 +22,11 @@ public class GameManager : MonoBehaviour {
     [SerializeField] private Button resumeButton;
     [SerializeField] private TMP_Text soundText;
 
+    [Header("Game Over screen")]
+    [SerializeField] private GameObject gameOverScreen;
+    [SerializeField] private TMP_Text winnerText;
+    [SerializeField] private Button playAgainButton;
+
     private int leftScore;
     private int rightScore;
     private bool isPlaying;
@@ -42,6 +47,7 @@ public class GameManager : MonoBehaviour {
     private void ShowTitleScreen() {
         SetPaddlesEnabled(false);
         titleScreen.SetActive(true);
+        gameOverScreen.SetActive(false);
         firstButton.Select();
     }
 
@@ -59,6 +65,7 @@ public class GameManager : MonoBehaviour {
         UpdateScoreTexts();
 
         titleScreen.SetActive(false);
+        gameOverScreen.SetActive(false);
         ball.ServeTowards(Random.value < 0.5f ? -1f : 1f);
     }
 
@@ -73,7 +80,7 @@ public class GameManager : MonoBehaviour {
         ball.ResetBall();
 
         if (leftScore >= winningScore || rightScore >= winningScore) {
-            isPlaying = false;
+            ShowWinScreen();
             return;
         }
 
@@ -128,5 +135,23 @@ public class GameManager : MonoBehaviour {
         isPlaying = false;
         ball.ResetBall();
         ShowTitleScreen();
+    }
+
+    private void ShowWinScreen() {
+        isPlaying = false;
+        SetPaddlesEnabled(false);
+
+        if (leftScore > rightScore) {
+            winnerText.text = rightPaddle.isCpu ? "You Win" : "Player 1 Wins";
+        } else {
+            winnerText.text = rightPaddle.isCpu ? "CPU Wins" : "Player 2 Wins";
+        }
+
+        gameOverScreen.SetActive(true);
+        playAgainButton.Select();
+    }
+
+    public void PlayAgain() {
+        StartGame(!rightPaddle.isCpu);
     }
 }
