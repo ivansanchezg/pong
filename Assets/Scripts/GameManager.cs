@@ -139,7 +139,7 @@ public class GameManager : MonoBehaviour {
     public void ToggleSound() {
         bool isMuted = AudioListener.volume > 0f;
         AudioListener.volume = isMuted ? 0f : 1f;
-        soundText.text = isMuted ? "Sound: Off" : "Sound: On";
+        soundText.text = isMuted ? "SOUND:OFF" : "SOUND:ON";
     }
 
     public void QuitToMenu() {
@@ -154,9 +154,9 @@ public class GameManager : MonoBehaviour {
         SetPaddlesEnabled(false);
 
         if (leftScore > rightScore) {
-            winnerText.text = rightPaddle.isCpu ? "You Win" : "Player 1 Wins";
+            winnerText.text = rightPaddle.isCpu ? "YOU WIN" : "PLAYER 1 WINS";
         } else {
-            winnerText.text = rightPaddle.isCpu ? "CPU Wins" : "Player 2 Wins";
+            winnerText.text = rightPaddle.isCpu ? "CPU WINS" : "PLAYER 2 WINS";
         }
 
         gameOverScreen.SetActive(true);
