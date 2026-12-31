@@ -60,6 +60,13 @@ public class Ball : MonoBehaviour {
         float directionX = Mathf.Sign(body.position.x - paddle.transform.position.x);
 
         speed = Mathf.Min(speed + speedIncrease, maxSpeed);
-        Launch(directionX, normalizedOffset * maxBounceAngle);
+
+        float angle = normalizedOffset * maxBounceAngle;
+        float minAngle = 10f;
+        if (Mathf.Abs(angle) < minAngle) {
+            angle = angle >= 0f ? minAngle : -minAngle;
+        }
+
+        Launch(directionX, angle);
     }
 }
