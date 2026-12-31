@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
+[RequireComponent(typeof(AudioSource))]
 public class GameManager : MonoBehaviour {
     [Header("Game elements")]
     [SerializeField] private Ball ball;
@@ -27,10 +28,19 @@ public class GameManager : MonoBehaviour {
     [SerializeField] private TMP_Text winnerText;
     [SerializeField] private Button playAgainButton;
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip scoreSound;
+
     private int leftScore;
     private int rightScore;
     private bool isPlaying;
     private bool isPaused;
+
+    private AudioSource audioSource;
+
+    private void Awake() {
+        audioSource = GetComponent<AudioSource>();
+    }
 
     private void OnEnable() {
         pauseAction.Enable();
@@ -70,6 +80,8 @@ public class GameManager : MonoBehaviour {
     }
 
     public void ScorePoint(bool enteredLeftGoal) {
+        audioSource.PlayOneShot(scoreSound);
+
         if (enteredLeftGoal) {
             rightScore++;
         } else {

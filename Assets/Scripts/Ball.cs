@@ -1,18 +1,27 @@
 using UnityEngine;
 using System.Collections;
 
+[RequireComponent(typeof(AudioSource))]
 [RequireComponent(typeof(Rigidbody2D))]
 public class Ball : MonoBehaviour {
+    [Header("Ball settings")]
     [SerializeField] private float startSpeed = 8f;
     [SerializeField] private float speedIncrease = 0.5f;
     [SerializeField] private float maxSpeed = 16f;
     [SerializeField] private float maxBounceAngle = 60f;
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip paddleSound;
+    [SerializeField] private AudioClip wallSound;
+
     private Rigidbody2D body;
     private float speed;
 
+    private AudioSource audioSource;
+
     private void Awake() {
         body = GetComponent<Rigidbody2D>();
+        audioSource = GetComponent<AudioSource>();
     }
 
     public void ServeTowards(float directionX) {
@@ -40,8 +49,11 @@ public class Ball : MonoBehaviour {
 
     private void OnCollisionEnter2D(Collision2D collision) {
         if (!collision.collider.TryGetComponent(out Paddle paddle)) {
+            audioSource.PlayOneShot(wallSound);
             return;
         }
+
+        audioSource.PlayOneShot(paddleSound);
 
         float offset = body.position.y - paddle.transform.position.y;
         float normalizedOffset = Mathf.Clamp(offset / collision.collider.bounds.extents.y, -1f, 1f);
